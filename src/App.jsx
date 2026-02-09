@@ -8,6 +8,7 @@ import { Checkout } from "./pages/Checkout/Checkout";
 import { About } from "./pages/About/About";
 import { Wishlist } from "./pages/Wishlist/Wishlist";
 import { ManageAccount } from "./pages/ManageAccount/ManageAccount";
+import { Product } from "./pages/Product/Product";
 // import { Signup } from "./pages/Signup/Signup";
 
 const App = () => {
@@ -21,6 +22,7 @@ const App = () => {
             <Route path="/contact" element={<Contact />} />
             <Route path="/about" element={<About />} />
             {/* <Route path="/signup" element={<Signup />} /> */}
+            <Route path="/product/:productId" element={<Product />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/wishlist" element={<Wishlist />} />
             <Route path="/account" element={<ManageAccount />} />

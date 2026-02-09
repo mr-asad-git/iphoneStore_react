@@ -73,9 +73,11 @@ export const Hero = () => {
                                             </p>
                                         </div>
                                         <div className="button-div flex items-center gap-5">
-                                            <button className="shop-now text-white underline underline-offset-8 decoration-1">
-                                                Shop Now
-                                            </button>
+                                            <Link to="/product/havit-gamepad">
+                                                <button className="shop-now text-white underline underline-offset-8 decoration-1">
+                                                    Shop Now
+                                                </button>
+                                            </Link>
                                             <img src={arrow} alt="" />
                                         </div>
                                     </div>
@@ -100,9 +102,11 @@ export const Hero = () => {
                                             </p>
                                         </div>
                                         <div className="button-div flex items-center gap-5">
-                                            <button className="shop-now text-white underline underline-offset-8 decoration-1">
-                                                Shop Now
-                                            </button>
+                                            <Link to="/product/ak900-keyboard">
+                                                <button className="shop-now text-white underline underline-offset-8 decoration-1">
+                                                    Shop Now
+                                                </button>
+                                            </Link>
                                             <img src={arrow} alt="" />
                                         </div>
                                     </div>
@@ -126,9 +130,11 @@ export const Hero = () => {
                                             </p>
                                         </div>
                                         <div className="button-div flex items-center gap-5">
-                                            <button className="shop-now text-white underline underline-offset-8 decoration-1">
-                                                Shop Now
-                                            </button>
+                                            <Link to="/product/ips-monitor">
+                                                <button className="shop-now text-white underline underline-offset-8 decoration-1">
+                                                    Shop Now
+                                                </button>
+                                            </Link>
                                             <img src={arrow} alt="" />
                                         </div>
                                     </div>
@@ -152,9 +158,11 @@ export const Hero = () => {
                                             </p>
                                         </div>
                                         <div className="button-div flex items-center gap-5">
-                                            <button className="shop-now text-white underline underline-offset-8 decoration-1">
-                                                Shop Now
-                                            </button>
+                                            <Link to="/product/comfort-chair">
+                                                <button className="shop-now text-white underline underline-offset-8 decoration-1">
+                                                    Shop Now
+                                                </button>
+                                            </Link>
                                             <img src={arrow} alt="" />
                                         </div>
                                     </div>
@@ -178,9 +186,11 @@ export const Hero = () => {
                                             </p>
                                         </div>
                                         <div className="button-div flex items-center gap-5">
-                                            <button className="shop-now text-white underline underline-offset-8 decoration-1">
-                                                Shop Now
-                                            </button>
+                                            <Link to="/product/havit-gamepad">
+                                                <button className="shop-now text-white underline underline-offset-8 decoration-1">
+                                                    Shop Now
+                                                </button>
+                                            </Link>
                                             <img src={arrow} alt="" />
                                         </div>
                                     </div>
@@ -204,9 +214,11 @@ export const Hero = () => {
                                             </p>
                                         </div>
                                         <div className="button-div flex items-center gap-5">
-                                            <button className="shop-now text-white underline underline-offset-8 decoration-1">
-                                                Shop Now
-                                            </button>
+                                            <Link to="/product/ak900-keyboard">
+                                                <button className="shop-now text-white underline underline-offset-8 decoration-1">
+                                                    Shop Now
+                                                </button>
+                                            </Link>
                                             <img src={arrow} alt="" />
                                         </div>
                                     </div>

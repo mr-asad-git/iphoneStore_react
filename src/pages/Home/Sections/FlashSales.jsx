@@ -15,6 +15,7 @@ const i4 = "/assets/images/card/cardImages/i4.png";
 const flashSalesData = [
     {
         id: 1,
+        productId: 'havit-gamepad',
         viewImage: view,
         wishlistImage: wishlist,
         image: i1,
@@ -27,6 +28,7 @@ const flashSalesData = [
     },
     {
         id: 2,
+        productId: 'ak900-keyboard',
         viewImage: view,
         wishlistImage: wishlist,
         image: i2,
@@ -39,6 +41,7 @@ const flashSalesData = [
     },
     {
         id: 3,
+        productId: 'ips-monitor',
         viewImage: view,
         wishlistImage: wishlist,
         image: i3,
@@ -51,6 +54,7 @@ const flashSalesData = [
     },
     {
         id: 4,
+        productId: 'comfort-chair',
         viewImage: view,
         wishlistImage: wishlist,
         image: i4,
@@ -165,7 +169,7 @@ export const FlashSales = () => {
                     <div className="flash-sales-card grid grid-cols-2 lg:grid-cols-4 gap-[20px] sm:gap-[40px]">
                         {flashSalesData.map((flashsale, index) => (
                             <div key={index} className="sale-card p-3 cursor-pointer transition-all duration-300 hover:shadow-2xl group">
-                                <div>
+                                <Link to={`/product/${flashsale.productId}`}>
                                     <div
                                         className="card relative h-[200px] sm:h-[250px] w-full bg-[var(--color-light-gray)] flex justify-center items-center overflow-hidden">
                                         <div className="actions">
@@ -174,13 +178,13 @@ export const FlashSales = () => {
                                                 <span className="font-[400] text-[12px] font-[Poppins]">-40%</span>
                                             </div>
                                             <div className="action-buttons absolute top-[12px] right-[12px] flex flex-col gap-[8px]">
-                                                <button>
+                                                <button onClick={(e) => e.preventDefault()}>
                                                     <div
                                                         className="bg-white h-[28px] w-[28px] sm:h-[34px] sm:w-[34px] rounded-full flex justify-center items-center">
                                                         <img src={flashsale.wishlistImage} alt="" />
                                                     </div>
                                                 </button>
-                                                <button>
+                                                <button onClick={(e) => e.preventDefault()}>
                                                     <div
                                                         className="bg-white h-[28px] w-[28px] sm:h-[34px] sm:w-[34px] rounded-full flex justify-center items-center">
                                                         <img src={flashsale.viewImage} alt="" />
@@ -193,12 +197,12 @@ export const FlashSales = () => {
                                             <img src={flashsale.image} alt="" />
                                         </div>
 
-                                        <Link to="#"
+                                        <div
                                             className="hidden lg:flex absolute bottom-[-100%] left-0 w-full bg-black text-white sm:justify-center py-2 transition-all duration-300 group-hover:bottom-0">
                                             <p className="font-[Poppins] text-[14px] sm:text-[16px]">
                                                 Add To Cart
                                             </p>
-                                        </Link>
+                                        </div>
                                     </div>
 
                                     <div className="card-details flex flex-col gap-[6px] pt-[12px]">
@@ -227,7 +231,7 @@ export const FlashSales = () => {
 
                                     <div className="card-cart block mt-4 lg:hidden">
                                         <div className="best-button flex justify-center">
-                                            <button>
+                                            <button onClick={(e) => e.preventDefault()}>
                                                 <div
                                                     className="button h-[38px] sm:h-[56px] rounded-[4px] w-[120px] sm:w-[159px] bg-black flex justify-center items-center sm:mt-[2rem]">
                                                     <p className="font-[Poppins] text-[14px] sm:text-[16px] text-[#fff]">
@@ -237,7 +241,7 @@ export const FlashSales = () => {
                                             </button>
                                         </div>
                                     </div>
-                                </div>
+                                </Link>
                             </div>
                         ))}
                     </div>
