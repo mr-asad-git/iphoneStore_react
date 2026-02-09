@@ -21,7 +21,7 @@ export const Contact = () => {
                         <div className="wrap flex flex-col gap-10 w-full">
                             <div className="call-to-us flex flex-col gap-5 w-full font-[Poppins]">
                                 <div className="call-head flex items-center gap-3">
-                                    <img className="w-[40px] h-[40px]" src="./images/icons-phone.svg" alt="Phone" />
+                                    <img className="w-[40px] h-[40px]" src="/assets/images/contact/icons-phone.svg" alt="Phone" />
                                     <h1 className="font-[500] text-[14px]">Call To Us</h1>
                                 </div>
                                 <p className="font-[500] text-[14px]">We are available 24/7, 7 days a week.</p>
@@ -32,7 +32,7 @@ export const Contact = () => {
 
                             <div className="write-to-us flex flex-col gap-5 w-full font-[Poppins]">
                                 <div className="call-head flex items-center gap-3">
-                                    <img className="w-[40px] h-[40px]" src="./images/icons-mail.svg" alt="Email" />
+                                    <img className="w-[40px] h-[40px]" src="/assets/images/contact/icons-mail.svg" alt="Email" />
                                     <h1 className="font-[500] text-[14px]">Write To Us</h1>
                                 </div>
                                 <p className="font-[500] text-[14px]">Fill out our form and we will contact you within 24 hours.</p>

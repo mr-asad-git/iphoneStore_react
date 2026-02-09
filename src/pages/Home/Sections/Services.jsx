@@ -1,8 +1,8 @@
 import React from 'react'
 
-import s1 from "../../../assets/images/card/cardImages/Services1.svg"
-import s2 from "../../../assets/images/card/cardImages/Services2.svg"
-import s3 from "../../../assets/images/card/cardImages/Services3.svg"
+const s1 = "/assets/images/card/cardImages/Services1.svg";
+const s2 = "/assets/images/card/cardImages/Services2.svg";
+const s3 = "/assets/images/card/cardImages/Services3.svg";
 
 const ServiceData = [
     {

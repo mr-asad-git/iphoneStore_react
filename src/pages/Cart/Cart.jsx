@@ -31,7 +31,7 @@ export const Cart = () => {
                                     <td className="py-5">
                                         <div className="flex items-center gap-3 justify-center">
                                             <div className="prod-img relative">
-                                                <img src="../../assets/images/card/cardImages/b1.png" className="w-[54px] h-[54px]" alt="Product" />
+                                                <img src="/assets/images/card/cardImages/b1.png" className="w-[54px] h-[54px]" alt="Product" />
                                                 <div className="notification-badge absolute top-[-5px] left-[1px] w-[15px] h-[15px] rounded-full p-1 bg-red-500 text-[12px] text-white flex justify-center items-center">
                                                     <button className="button">x</button>
                                                 </div>
@@ -50,7 +50,7 @@ export const Cart = () => {
                                     <td className="py-5">
                                         <div className="flex items-center gap-3 justify-center">
                                             <div className="prod-img relative">
-                                                <img src="../../assets/images/card/cardImages/b2.png" className="w-[54px] h-[54px]" alt="Product" />
+                                                <img src="/assets/images/card/cardImages/b2.png" className="w-[54px] h-[54px]" alt="Product" />
                                                 <div className="notification-badge absolute top-[-5px] left-[1px] w-[15px] h-[15px] rounded-full p-1 bg-red-500 text-[12px] text-white flex justify-center items-center">
                                                     <button className="button">x</button>
                                                 </div>

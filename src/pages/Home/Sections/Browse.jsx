@@ -1,16 +1,16 @@
 import React from 'react'
 
 // arrows
-import leftArrow from "../../../assets/images/card/arrows/icons_arrow-left.svg"
-import rightArrow from "../../../assets/images/card/arrows/icons arrow-right.svg"
+const leftArrow = "/assets/images/card/arrows/icons_arrow-left.svg";
+const rightArrow = "/assets/images/card/arrows/icons arrow-right.svg";
 
 // browse images 
-import c1 from "../../../assets/images/card/cardImages/c1.svg"
-import c2 from "../../../assets/images/card/cardImages/c2.svg"
-import c3 from "../../../assets/images/card/cardImages/c3.svg"
-import c4 from "../../../assets/images/card/cardImages/c4.svg"
-import c5 from "../../../assets/images/card/cardImages/c5.svg"
-import c6 from "../../../assets/images/card/cardImages/c6.svg"
+const c1 = "/assets/images/card/cardImages/c1.svg";
+const c2 = "/assets/images/card/cardImages/c2.svg";
+const c3 = "/assets/images/card/cardImages/c3.svg";
+const c4 = "/assets/images/card/cardImages/c4.svg";
+const c5 = "/assets/images/card/cardImages/c5.svg";
+const c6 = "/assets/images/card/cardImages/c6.svg";
 
 const browseData = [
     {

@@ -1,17 +1,17 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import leftArrow from "../../../assets/images/card/arrows/icons_arrow-left.svg"
-import rightArrow from "../../../assets/images/card/arrows/icons arrow-right.svg"
-import wishlist from "../../../assets/images/card/cardImages/wishlist.svg"
-import view from "../../../assets/images/card/cardImages/view.svg"
-import star from "../../../assets/images/card/cardImages/star.svg"
+const leftArrow = "/assets/images/card/arrows/icons_arrow-left.svg";
+const rightArrow = "/assets/images/card/arrows/icons arrow-right.svg";
+const wishlist = "/assets/images/card/cardImages/wishlist.svg";
+const view = "/assets/images/card/cardImages/view.svg";
+const star = "/assets/images/card/cardImages/star.svg";
 
 
 //best sale
-import b1 from "../../../assets/images/card/cardImages/b1.png"
-import b2 from "../../../assets/images/card/cardImages/b2.png"
-import b3 from "../../../assets/images/card/cardImages/b3.png"
-import b4 from "../../../assets/images/card/cardImages/b4.png"
+const b1 = "/assets/images/card/cardImages/b1.png";
+const b2 = "/assets/images/card/cardImages/b2.png";
+const b3 = "/assets/images/card/cardImages/b3.png";
+const b4 = "/assets/images/card/cardImages/b4.png";
 
 const bestSellingData = [
     {

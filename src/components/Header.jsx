@@ -1,18 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "../App.css";
+import { CartSidebar } from "./CartSidebar";
 
 //images
-import language from "../assets/images/topnavImg/langauge.png";
-import search from "../assets/images/mainNav/search.svg";
-import cart from "../assets/images/mainNav/cart.svg";
-import user from "../assets/images/mainNav/user.svg";
-import menu from "../assets/images/mainNav/menu.svg";
-import wishlist from "../assets/images/mainNav/favourite.svg";
+const language = "/assets/images/topnavImg/langauge.png";
+const search = "/assets/images/mainNav/search.svg";
+const cart = "/assets/images/mainNav/cart.svg";
+const user = "/assets/images/mainNav/user.svg";
+const menu = "/assets/images/mainNav/menu.svg";
+const wishlist = "/assets/images/mainNav/favourite.svg";
 
 export const Header = () => {
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isCartOpen, setIsCartOpen] = useState(false);
 
     const profileBtnRef = useRef(null);
     const menuBtnRef = useRef(null);
@@ -57,7 +59,6 @@ export const Header = () => {
         return () => document.removeEventListener("click", handleOutsideClick);
     }, []);
 
-    const buttons = ["Home", "Contact", "About", "Sign Up"];
     const userbuttons = ["Manage My Account", "My Order", "My Cancellations", "My Reviews", "Logout"];
 
     return (
@@ -99,13 +100,15 @@ export const Header = () => {
                                 <img src={search} alt="Search" />
                             </div>
                         </div>
-                        <Link to="/cart">
-                            <button className="relative cart-toggle">
-                                <div className="notification-badge absolute top-[-5px] right-[-5px] w-[15px] h-[15px] rounded-full p-1 bg-[var(--card-color)] text-[12px] text-white flex justify-center items-center">
-                                    2
-                                </div>
-                                <img className="h-6 w-6" src={cart} alt="Cart" />
-                            </button></Link>
+                        <button
+                            onClick={() => setIsCartOpen(true)}
+                            className="relative cart-toggle"
+                        >
+                            <div className="notification-badge absolute top-[-5px] right-[-5px] w-[15px] h-[15px] rounded-full p-1 bg-[var(--card-color)] text-[12px] text-white flex justify-center items-center">
+                                2
+                            </div>
+                            <img className="h-6 w-6" src={cart} alt="Cart" />
+                        </button>
 
                         <div className="relative inline-block text-left profileWrapper">
                             <button
@@ -123,7 +126,10 @@ export const Header = () => {
                                 {userbuttons.map((userbutton, index) => (
                                     <ul className="py-1 text-sm text-gray-700" key={index}>
                                         <li>
-                                            <Link to="#" className="block px-4 py-2 hover:bg-gray-100">
+                                            <Link
+                                                to={userbutton === "Manage My Account" ? "/account" : "#"}
+                                                className="block px-4 py-2 hover:bg-gray-100"
+                                            >
                                                 {userbutton}
                                             </Link>
                                         </li>
@@ -145,15 +151,28 @@ export const Header = () => {
                                 ref={menuDropdownRef}
                                 className={`absolute right-0 z-50 mt-2 w-52 rounded-md border border-gray-200 bg-white shadow-lg transition-all duration-150 origin-top-right ${isMenuOpen ? "opacity-100 visible scale-100" : "opacity-0 invisible scale-95"}`}
                             >
-                                {buttons.map((button, index) => (
-                                    <ul className="py-1 text-sm text-gray-700" key={index}>
-                                        <li>
-                                            <Link to="#" className="block px-4 py-2 hover:bg-gray-100">
-                                                {button}
-                                            </Link>
-                                        </li>
-                                    </ul>
-                                ))}
+                                <ul className="py-1 text-sm text-gray-700">
+                                    <li>
+                                        <Link to="/" className="block px-4 py-2 hover:bg-gray-100">
+                                            Home
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <Link to="/contact" className="block px-4 py-2 hover:bg-gray-100">
+                                            Contact
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <Link to="/about" className="block px-4 py-2 hover:bg-gray-100">
+                                            About
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <Link to="/signup" className="block px-4 py-2 hover:bg-gray-100">
+                                            Sign Up
+                                        </Link>
+                                    </li>
+                                </ul>
                             </div>
                         </div>
                     </div>
@@ -193,18 +212,19 @@ export const Header = () => {
                         </div>
                         <div className="flex items-center gap-5">
                             <button className="hidden sm:block">
-                                <Link to="#">
+                                <Link to="wishlist">
                                     <img className="h-5 w-5" src={wishlist} alt="Wishlist" />
                                 </Link>
                             </button>
-                            <Link to="/cart">
-                                <button className="relative hover:cursor-pointer cart-toggle">
-                                    <div className="notification-badge absolute top-[-5px] right-[-5px] w-[15px] h-[15px] rounded-full p-1 bg-[var(--card-color)] text-[12px] text-white flex justify-center items-center">
-                                        2
-                                    </div>
-                                    <img className="h-6 w-6" src={cart} alt="Cart" />
-                                </button>
-                            </Link>
+                            <button
+                                onClick={() => setIsCartOpen(true)}
+                                className="relative hover:cursor-pointer cart-toggle"
+                            >
+                                <div className="notification-badge absolute top-[-5px] right-[-5px] w-[15px] h-[15px] rounded-full p-1 bg-[var(--card-color)] text-[12px] text-white flex justify-center items-center">
+                                    2
+                                </div>
+                                <img className="h-6 w-6" src={cart} alt="Cart" />
+                            </button>
                             <div className="relative inline-block text-left z-10">
                                 <button
                                     id="profileToggleDesktop"
@@ -224,7 +244,7 @@ export const Header = () => {
                                         <ul key={index} className="divide-y divide-gray-100">
                                             <li>
                                                 <Link
-                                                    to="#"
+                                                    to={userbutton === "Manage My Account" ? "/account" : "#"}
                                                     className="block px-4 py-2 text-sm hover:bg-gray-100"
                                                 >
                                                     {userbutton}
@@ -238,6 +258,9 @@ export const Header = () => {
                     </div>
                 </div>
             </div>
+
+            {/* Cart Sidebar */}
+            <CartSidebar isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
         </div>
     );
 };

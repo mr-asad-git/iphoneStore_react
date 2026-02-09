@@ -1,6 +1,6 @@
 import React from 'react'
 
-import speaker from "../../../assets/images/card/cardImages/speaker.svg"
+const speaker = "/assets/images/card/cardImages/speaker.svg";
 
 export const Speaker = () => {
     return (

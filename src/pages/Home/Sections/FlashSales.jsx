@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import leftArrow from "../../../assets/images/card/arrows/icons_arrow-left.svg"
-import rightArrow from "../../../assets/images/card/arrows/icons arrow-right.svg"
-import wishlist from "../../../assets/images/card/cardImages/wishlist.svg"
-import view from "../../../assets/images/card/cardImages/view.svg"
-import star from "../../../assets/images/card/cardImages/star.svg"
+const leftArrow = "/assets/images/card/arrows/icons_arrow-left.svg";
+const rightArrow = "/assets/images/card/arrows/icons arrow-right.svg";
+const wishlist = "/assets/images/card/cardImages/wishlist.svg";
+const view = "/assets/images/card/cardImages/view.svg";
+const star = "/assets/images/card/cardImages/star.svg";
 
 //sale images
-import i1 from "../../../assets/images/card/cardImages/i1.png"
-import i2 from "../../../assets/images/card/cardImages/i2.png"
-import i3 from "../../../assets/images/card/cardImages/i3.png"
-import i4 from "../../../assets/images/card/cardImages/i4.png"
+const i1 = "/assets/images/card/cardImages/i1.png";
+const i2 = "/assets/images/card/cardImages/i2.png";
+const i3 = "/assets/images/card/cardImages/i3.png";
+const i4 = "/assets/images/card/cardImages/i4.png";
 
 const flashSalesData = [
     {

@@ -70,12 +70,12 @@ export const Checkout = () => {
                         <div className="products-display flex flex-col gap-[30px]">
                             <div className="product-added flex flex-col py-8 px-[20px] sm:py-8 sm:px-10 gap-10 font-[Poppins] text-[16px] font-[500]">
                                 <div className="flex items-center gap-4">
-                                    <img className="w-[48px] h-[42px] object-contain" src="../../assets/images/card/cardImages/b1.png" alt="Product" />
+                                    <img className="w-[48px] h-[42px] object-contain" src="/assets/images/card/cardImages/b1.png" alt="Product" />
                                     <p className="flex-1">LCD Monitor</p>
                                     <p className="text-[16px] font-[500]">$650</p>
                                 </div>
                                 <div className="flex items-center gap-4">
-                                    <img className="w-[48px] h-[42px] object-contain" src="../../assets/images/card/cardImages/b2.png" alt="Product" />
+                                    <img className="w-[48px] h-[42px] object-contain" src="/assets/images/card/cardImages/b2.png" alt="Product" />
                                     <p className="flex-1 font-medium">H1 Gamepad</p>
                                     <p className="font-medium">$1100</p>
                                 </div>
@@ -103,10 +103,10 @@ export const Checkout = () => {
                                         <span className="text-sm font-[500]">Bank</span>
                                     </div>
                                     <div className="payment-methods flex gap-2">
-                                        <img src="../../assets/images/card/payImages/Bkash.svg" alt="Bkash" />
-                                        <img src="../../assets/images/card/payImages/Visa.svg" alt="Visa" />
-                                        <img src="../../assets/images/card/payImages/Mastercard.svg" alt="Mastercard" />
-                                        <img src="../../assets/images/card/payImages/Nagad.svg" alt="Nagad" />
+                                        <img src="/assets/images/card/payImages/Bkash.svg" alt="Bkash" />
+                                        <img src="/assets/images/card/payImages/Visa.svg" alt="Visa" />
+                                        <img src="/assets/images/card/payImages/Mastercard.svg" alt="Mastercard" />
+                                        <img src="/assets/images/card/payImages/Nagad.svg" alt="Nagad" />
                                     </div>
                                 </label>
                                 <label className="flex justify-between items-center cursor-pointer gap-4">

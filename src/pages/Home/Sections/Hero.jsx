@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { register } from 'swiper/element/bundle';
-import apple from "../../../assets/images/hero/heroImg/apple.png";
-import arrow from "../../../assets/images/hero/heroImg/arrow-r.png";
-import right from "../../../assets/images/hero/category/right.svg";
-import heroImg_endframe from "../../../assets/images/hero/heroImg/hero_endframe.png";
+const apple = "/assets/images/hero/heroImg/apple.png";
+const arrow = "/assets/images/hero/heroImg/arrow-r.png";
+const right = "/assets/images/hero/category/right.svg";
+const heroImg_endframe = "/assets/images/hero/heroImg/hero_endframe.png";
 
 export const Hero = () => {
     useEffect(() => {

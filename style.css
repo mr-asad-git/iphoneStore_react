@@ -13,7 +13,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("assets/fonts/Poppins/Poppins-Regular.ttf") format("truetype");
+  src: url("/assets/fonts/Poppins/Poppins-Regular.ttf") format("truetype");
 }
 
 
@@ -22,7 +22,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("assets/fonts/Poppins/Poppins-Medium.ttf") format("truetype");
+  src: url("/assets/fonts/Poppins/Poppins-Medium.ttf") format("truetype");
 }
 
 
@@ -31,7 +31,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("assets/fonts/Poppins/Poppins-SemiBold.ttf") format("truetype");
+  src: url("/assets/fonts/Poppins/Poppins-SemiBold.ttf") format("truetype");
 }
 
 
@@ -40,7 +40,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("assets/fonts/Inter/static/Inter_28pt-Regular.ttf") format("truetype");
+  src: url("/assets/fonts/Inter/static/Inter_28pt-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -48,7 +48,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("assets/fonts/Inter/static/Inter_28pt-SemiBold.ttf") format("truetype");
+  src: url("/assets/fonts/Inter/static/Inter_28pt-SemiBold.ttf") format("truetype");
 }
 
 
@@ -58,7 +58,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("assets/fonts/Inter/static/Inter_24pt-Bold.ttf") format("truetype");
+  src: url("/assets/fonts/Inter/static/Inter_24pt-Bold.ttf") format("truetype");
 }
 
 * {

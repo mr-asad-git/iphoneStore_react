@@ -1,13 +1,13 @@
 import React from 'react'
 
 // arrows
-import leftArrow from "../../../assets/images/card/arrows/icons_arrow-left.svg"
-import rightArrow from "../../../assets/images/card/arrows/icons arrow-right.svg"
+const leftArrow = "/assets/images/card/arrows/icons_arrow-left.svg";
+const rightArrow = "/assets/images/card/arrows/icons arrow-right.svg";
 
-import n1 from "../../../assets/images/card/cardImages/n1.svg"
-import n2 from "../../../assets/images/card/cardImages/n2.svg"
-import n3 from "../../../assets/images/card/cardImages/n3.svg"
-import n4 from "../../../assets/images/card/cardImages/n4.svg"
+const n1 = "/assets/images/card/cardImages/n1.svg";
+const n2 = "/assets/images/card/cardImages/n2.svg";
+const n3 = "/assets/images/card/cardImages/n3.svg";
+const n4 = "/assets/images/card/cardImages/n4.svg";
 
 export const Arrival = () => {
     return (

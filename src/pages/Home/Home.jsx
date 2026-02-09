@@ -12,7 +12,7 @@ import { Footer } from '../../components/Footer'
 export const Home = () => {
     return (
         <>
-            <div className='flex flex-col gap-[4rem]'>
+            <div className='flex flex-col sm:gap-[4rem]'>
                 <Hero />
                 <FlashSales />
                 <Browse />
@@ -21,7 +21,6 @@ export const Home = () => {
                 <Explore />
                 <Arrival />
                 <Services />
-                <Footer />
             </div>
         </>
     )

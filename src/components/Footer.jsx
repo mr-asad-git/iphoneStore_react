@@ -1,13 +1,13 @@
 import React from 'react'
 
-import iconsend from "../assets/images/card/cardImages/icon-send.svg"
-import qr from "../assets/images/card/cardImages/QR Code.svg"
-import appstore from "../assets/images/card/cardImages/appstore.svg"
-import googleplay from "../assets/images/card/cardImages/googleplay.svg"
-import facebook from "../assets/images/card/cardImages/facebook.svg"
-import twitter from "../assets/images/card/cardImages/twitter.svg"
-import instagram from "../assets/images/card/cardImages/instagram.svg"
-import linkedin from "../assets/images/card/cardImages/linkedin.svg"
+const iconsend = "/assets/images/card/cardImages/icon-send.svg";
+const qr = "/assets/images/card/cardImages/QR Code.svg";
+const appstore = "/assets/images/card/cardImages/appstore.svg";
+const googleplay = "/assets/images/card/cardImages/googleplay.svg";
+const facebook = "/assets/images/card/cardImages/facebook.svg";
+const twitter = "/assets/images/card/cardImages/twitter.svg";
+const instagram = "/assets/images/card/cardImages/instagram.svg";
+const linkedin = "/assets/images/card/cardImages/linkedin.svg";
 
 export const Footer = () => {
     return (
