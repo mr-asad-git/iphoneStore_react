@@ -1,0 +1,243 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import "../App.css";
+
+//images
+import language from "../assets/images/topnavImg/langauge.png";
+import search from "../assets/images/mainNav/search.svg";
+import cart from "../assets/images/mainNav/cart.svg";
+import user from "../assets/images/mainNav/user.svg";
+import menu from "../assets/images/mainNav/menu.svg";
+import wishlist from "../assets/images/mainNav/favourite.svg";
+
+export const Header = () => {
+    const [isProfileOpen, setIsProfileOpen] = useState(false);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+    const profileBtnRef = useRef(null);
+    const menuBtnRef = useRef(null);
+    const profileDropdownRef = useRef(null);
+    const menuDropdownRef = useRef(null);
+
+    const toggleProfile = (e) => {
+        e.stopPropagation();
+        setIsMenuOpen(false); // Close menu when opening profile
+        setIsProfileOpen((prev) => !prev);
+    };
+
+    const toggleMenu = (e) => {
+        e.stopPropagation();
+        setIsProfileOpen(false); // Close profile when opening menu
+        setIsMenuOpen((prev) => !prev);
+    };
+
+    useEffect(() => {
+        const handleOutsideClick = (e) => {
+            // Check Profile click outside
+            if (
+                profileBtnRef.current &&
+                profileDropdownRef.current &&
+                !profileBtnRef.current.contains(e.target) &&
+                !profileDropdownRef.current.contains(e.target)
+            ) {
+                setIsProfileOpen(false);
+            }
+            // Check Menu click outside
+            if (
+                menuBtnRef.current &&
+                menuDropdownRef.current &&
+                !menuBtnRef.current.contains(e.target) &&
+                !menuDropdownRef.current.contains(e.target)
+            ) {
+                setIsMenuOpen(false);
+            }
+        };
+
+        document.addEventListener("click", handleOutsideClick);
+        return () => document.removeEventListener("click", handleOutsideClick);
+    }, []);
+
+    const buttons = ["Home", "Contact", "About", "Sign Up"];
+    const userbuttons = ["Manage My Account", "My Order", "My Cancellations", "My Reviews", "Logout"];
+
+    return (
+        <div>
+            <div className="topHeader bg-black w-full h-12 text-center flex justify-between items-center px-4 sm:justify-center">
+                <p className="text-[var(--font-color)] text-[10px] leading-tight whitespace-nowrap overflow-hidden flex justify-center sm:text-sm font-[Poppins] font-[400]">
+                    Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!
+                    <button className="font-bold font-[Poppins] font-[400] ml-2 underline">
+                        ShopNow
+                    </button>
+                </p>
+
+                <div className="language-select hidden sm:flex justify-center items-center sm:relative sm:left-[15rem]">
+                    <img className="h-5 w-5 sm:h-8 sm:w-8" src={language} alt="" />
+                    <select
+                        className="bg-black text-white outline-none text-xs sm:text-sm"
+                        name="language"
+                        id="language"
+                    >
+                        <option value="en">English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                    </select>
+                </div>
+            </div>
+            <div className="mainNav w-full border-b border-gray-200">
+                <div className="flex items-center justify-between px-4 py-3 sm:px-[8%] sm:py-6">
+                    <Link to="/" className="font-Inter font-bold text-[27px] sm:text-2xl">
+                        Exclusive
+                    </Link>
+                    <div className="flex items-center gap-3 sm:hidden">
+                        <div className="rounded bg-[var(--color-light-gray)] p-1">
+                            <div className="flex items-center gap-2">
+                                <input
+                                    type="text"
+                                    className="outline-none w-[8rem] h-[2rem] bg-[var(--color-light-gray)] indent-2 text-xs placeholder-black"
+                                    placeholder="Search"
+                                />
+                                <img src={search} alt="Search" />
+                            </div>
+                        </div>
+                        <Link to="/cart">
+                            <button className="relative cart-toggle">
+                                <div className="notification-badge absolute top-[-5px] right-[-5px] w-[15px] h-[15px] rounded-full p-1 bg-[var(--card-color)] text-[12px] text-white flex justify-center items-center">
+                                    2
+                                </div>
+                                <img className="h-6 w-6" src={cart} alt="Cart" />
+                            </button></Link>
+
+                        <div className="relative inline-block text-left profileWrapper">
+                            <button
+                                ref={profileBtnRef}
+                                onClick={toggleProfile}
+                                className="flex items-center cursor-pointer"
+                            >
+                                <img className="h-8 w-8" src={user} alt="Profile" />
+                            </button>
+
+                            <div
+                                ref={profileDropdownRef}
+                                className={`absolute right-0 z-50 mt-2 w-52 rounded-md border border-gray-200 bg-white shadow-lg transition-all duration-150 origin-top-right ${isProfileOpen ? "opacity-100 visible scale-100" : "opacity-0 invisible scale-95"}`}
+                            >
+                                {userbuttons.map((userbutton, index) => (
+                                    <ul className="py-1 text-sm text-gray-700" key={index}>
+                                        <li>
+                                            <Link to="#" className="block px-4 py-2 hover:bg-gray-100">
+                                                {userbutton}
+                                            </Link>
+                                        </li>
+                                    </ul>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="relative inline-block text-left profileWrapper">
+                            <button
+                                ref={menuBtnRef}
+                                onClick={toggleMenu}
+                                className="flex items-center"
+                            >
+                                <img className="h-8 w-8" src={menu} alt="Menu" />
+                            </button>
+
+                            <div
+                                ref={menuDropdownRef}
+                                className={`absolute right-0 z-50 mt-2 w-52 rounded-md border border-gray-200 bg-white shadow-lg transition-all duration-150 origin-top-right ${isMenuOpen ? "opacity-100 visible scale-100" : "opacity-0 invisible scale-95"}`}
+                            >
+                                {buttons.map((button, index) => (
+                                    <ul className="py-1 text-sm text-gray-700" key={index}>
+                                        <li>
+                                            <Link to="#" className="block px-4 py-2 hover:bg-gray-100">
+                                                {button}
+                                            </Link>
+                                        </li>
+                                    </ul>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="hidden sm:flex sm:items-center sm:gap-10">
+                        <ul className="flex items-center gap-10">
+                            <li>
+                                <Link to="/" className="underline-offset-8 font-[Poppins] font-[500]">
+                                    Home
+                                </Link>
+                            </li>
+                            <li>
+                                <Link to="/contact" className="underline-offset-8 font-[Poppins] font-[500]">
+                                    Contact
+                                </Link>
+                            </li>
+                            <li>
+                                <Link to="/about" className="underline-offset-8 font-[Poppins] font-[500]">
+                                    About
+                                </Link>
+                            </li>
+                            <li>
+                                <Link to="/signup" className=" underline-offset-8 font-[Poppins] font-[500]">
+                                    Sign Up
+                                </Link>
+                            </li>
+                        </ul>
+                        <div className="rounded bg-[var(--color-light-gray)] p-2">
+                            <div className="flex items-center gap-3">
+                                <input
+                                    type="text"
+                                    className="outline-none w-[13rem] bg-[var(--color-light-gray)] indent-3 text-sm placeholder-black"
+                                    placeholder="What are you looking for ?"
+                                />
+                                <img src={search} alt="" />
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-5">
+                            <button className="hidden sm:block">
+                                <Link to="#">
+                                    <img className="h-5 w-5" src={wishlist} alt="Wishlist" />
+                                </Link>
+                            </button>
+                            <Link to="/cart">
+                                <button className="relative hover:cursor-pointer cart-toggle">
+                                    <div className="notification-badge absolute top-[-5px] right-[-5px] w-[15px] h-[15px] rounded-full p-1 bg-[var(--card-color)] text-[12px] text-white flex justify-center items-center">
+                                        2
+                                    </div>
+                                    <img className="h-6 w-6" src={cart} alt="Cart" />
+                                </button>
+                            </Link>
+                            <div className="relative inline-block text-left z-10">
+                                <button
+                                    id="profileToggleDesktop"
+                                    ref={profileBtnRef}
+                                    onClick={toggleProfile}
+                                    className="flex items-center focus:outline-none hover:cursor-pointer"
+                                >
+                                    <img src={user} className="h-8 w-8" alt="Profile" />
+                                </button>
+
+                                <div
+                                    id="profileDropdownDesktop"
+                                    ref={profileDropdownRef}
+                                    className={`absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg transition-all duration-200 origin-top ${isProfileOpen ? "opacity-100 visible scale-100" : "opacity-0 invisible scale-95"}`}
+                                >
+                                    {userbuttons.map((userbutton, index) => (
+                                        <ul key={index} className="divide-y divide-gray-100">
+                                            <li>
+                                                <Link
+                                                    to="#"
+                                                    className="block px-4 py-2 text-sm hover:bg-gray-100"
+                                                >
+                                                    {userbutton}
+                                                </Link>
+                                            </li>
+                                        </ul>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
