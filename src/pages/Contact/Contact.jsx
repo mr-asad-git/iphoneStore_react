@@ -1,6 +1,20 @@
 import React from 'react'
 
 export const Contact = () => {
+
+    /* ==============================
+   TEXTAREA CHARACTER COUNTER
+============================== */
+    const textarea = document.getElementById("messageBox");
+    const counter = document.getElementById("charCount");
+
+    if (textarea && counter) {
+        textarea.addEventListener("input", () => {
+            counter.textContent = `${textarea.value.length} / 300`;
+        });
+    }
+
+
     return (
         <div className="relative">
             <div className="bread-hold max-w-[31%] pt-[4rem]">
@@ -28,7 +42,7 @@ export const Contact = () => {
                                 <p className="font-[500] text-[14px]">Phone: +8801611112222</p>
                             </div>
 
-                            <hr className="w-full font-bold" />
+                            <hr className="w-full text-gray-200" />
 
                             <div className="write-to-us flex flex-col gap-5 w-full font-[Poppins]">
                                 <div className="call-head flex items-center gap-3">

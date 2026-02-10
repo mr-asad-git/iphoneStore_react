@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import deliveryIcon from "/assets/images/icon-delivery.svg"
+import returnIcon from "/assets/images/Icon-return.svg"
 
 // Product data with images
 const productsData = {
@@ -153,7 +155,7 @@ export const Product = () => {
                                     <img
                                         src={product.thumbnails[mainImage]}
                                         alt={product.name}
-                                        className="max-w-full max-h-full object-contain"
+                                        className="sm:w-[18rem] object-contain"
                                     />
                                 </div>
                             </div>
@@ -280,7 +282,7 @@ export const Product = () => {
                             <div className="delivery-details w-[100%] flex flex-col items-left">
                                 <div className="delivery flex flex-row items-left gap-[10px] w-full items-center border border-gray-300 p-5">
                                     <div className="delivery-image">
-                                        <img src="/assets/images/icon-delivery.svg" alt="delivery" />
+                                        <img src={deliveryIcon} alt="delivery" />
                                     </div>
                                     <div className="delivery-text w-full">
                                         <h1 className="font-[Poppins] font-[500] text-[16px] leading-[20px]">Free Delivery</h1>
@@ -291,7 +293,7 @@ export const Product = () => {
                                 </div>
                                 <div className="delivery flex flex-row items-left gap-[10px] w-full items-center border-r border-l border-b border-gray-300 p-5">
                                     <div className="delivery-image">
-                                        <img src="/assets/images/Icon-return.svg" alt="return" />
+                                        <img src={returnIcon} alt="return" />
                                     </div>
                                     <div className="delivery-text w-full">
                                         <h1 className="font-[Poppins] font-[500] text-[16px] leading-[20px]">Return Delivery</h1>
@@ -394,10 +396,6 @@ export const Product = () => {
                                 </div>
                             </button>
                         </Link>
-                    </div>
-
-                    <div className="end flex justify-center items-center">
-                        <hr className="mt-[2rem] w-[100%]" />
                     </div>
                 </div>
             </section>
