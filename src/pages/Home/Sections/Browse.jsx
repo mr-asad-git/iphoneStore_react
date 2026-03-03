@@ -1,45 +1,10 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
+import products from '../../../mui/products'
 
 // arrows
 const leftArrow = "/assets/images/card/arrows/icons_arrow-left.svg";
 const rightArrow = "/assets/images/card/arrows/icons arrow-right.svg";
-
-// browse images 
-const c1 = "/assets/images/card/cardImages/c1.svg";
-const c2 = "/assets/images/card/cardImages/c2.svg";
-const c3 = "/assets/images/card/cardImages/c3.svg";
-const c4 = "/assets/images/card/cardImages/c4.svg";
-const c5 = "/assets/images/card/cardImages/c5.svg";
-const c6 = "/assets/images/card/cardImages/c6.svg";
-
-const browseData = [
-    {
-        image: c1,
-        title: "Phones"
-    },
-    {
-        image: c2,
-        title: "Computers"
-    },
-    {
-        image: c3,
-        title: "SmartWatch"
-    },
-    {
-        image: c4,
-        title: "Camera"
-    },
-    {
-        image: c5,
-        title: "Headphones"
-    },
-    {
-        image: c6,
-        title: "Gaming"
-    }
-]
-
-
 
 export const Browse = () => {
     return (
@@ -61,16 +26,14 @@ export const Browse = () => {
                                 </h1>
                             </div>
                             <div className="browse-navigation hidden sm:flex items-center gap-3">
-                                <button>
-                                    <div
-                                        className="left-arrow h-[46px] w-[46px] rounded-full flex justify-center items-center bg-[var(--color-light-gray)]">
-                                        <img src={leftArrow} alt="" />
+                                <button className="hover:scale-110 transition-transform">
+                                    <div className="left-arrow h-[46px] w-[46px] rounded-full flex justify-center items-center bg-[var(--color-light-gray)]">
+                                        <img src={leftArrow} alt="prev" />
                                     </div>
                                 </button>
-                                <button>
-                                    <div
-                                        className="right-arrow h-[46px] w-[46px] rounded-full flex justify-center items-center bg-[var(--color-light-gray)]">
-                                        <img src={rightArrow} alt="" />
+                                <button className="hover:scale-110 transition-transform">
+                                    <div className="right-arrow h-[46px] w-[46px] rounded-full flex justify-center items-center bg-[var(--color-light-gray)]">
+                                        <img src={rightArrow} alt="next" />
                                     </div>
                                 </button>
                             </div>
@@ -78,16 +41,19 @@ export const Browse = () => {
                     </div>
 
                     <div className="browse-by-category-card grid grid-cols-2 sm:flex sm:gap-[30px] gap-4">
-                        {browseData.map((browse, index) => (
-                            <div key={index}
-                                className="browse-card p-4 sm:p-5 cursor-pointer transition-all duration-300 hover:shadow-lg w-full sm:w-[170px] h-[120px] sm:h-[145px] outline outline-[1px] outline-gray-300 rounded-[6px] flex justify-center items-center">
-                                <div className="card-data flex flex-col justify-center items-center gap-2 sm:gap-4">
-                                    <img src={browse.image} alt="" className="h-[40px] sm:h-[50px]" />
-                                    <p className="text-center font-[Poppins] font-[500] text-[14px] sm:text-[16px] text-[#000]">
+                        {products.Browse.map((browse, index) => (
+                            <Link
+                                key={index}
+                                to={`/AllProducts?category=${browse.title === 'Gaming' ? 'FlashSales' : 'All'}`}
+                                className="browse-card p-4 sm:p-5 cursor-pointer transition-all duration-300 hover:shadow-lg hover:border-[var(--card-color)] hover:bg-[var(--card-color)] hover:text-white group w-full sm:w-[170px] h-[120px] sm:h-[145px] outline outline-[1px] outline-gray-300 rounded-[6px] flex justify-center items-center"
+                            >
+                                <div className="card-data flex flex-col justify-center items-center gap-2 sm:gap-4 transition-all transition-colors duration-300">
+                                    <img src={browse.image} alt={browse.title} className="h-[40px] sm:h-[50px] group-hover:invert transition-all" />
+                                    <p className="text-center font-[Poppins] font-[500] text-[14px] sm:text-[16px] group-hover:text-white">
                                         {browse.title}
                                     </p>
                                 </div>
-                            </div>
+                            </Link>
                         ))}
                     </div>
 
@@ -97,5 +63,5 @@ export const Browse = () => {
                 </div>
             </section>
         </div>
-    )
-}
+    );
+};
