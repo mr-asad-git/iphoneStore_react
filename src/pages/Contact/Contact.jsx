@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 export const Contact = () => {
 
@@ -19,9 +20,9 @@ export const Contact = () => {
         <div className="relative">
             <div className="bread-hold max-w-[31%] pt-[4rem]">
                 <div className="breadcrumb flex justify-center items-center gap-2">
-                    <a href="/">
+                    <Link to="/">
                         <span className="font-[Poppins] font-[500] text-gray-400">Home /</span>
-                    </a>
+                    </Link>
                     <span className="font-[Poppins] font-[500] text-black">Contact</span>
                 </div>
             </div>

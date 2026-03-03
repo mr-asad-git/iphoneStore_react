@@ -7,13 +7,14 @@ import { Speaker } from './Sections/Speaker'
 import { Explore } from './Sections/Explore'
 import { Arrival } from './Sections/Arrival'
 import { Services } from './Sections/Services'
+import HeroCard from '../../components/HeroCard'
 import { Footer } from '../../components/Footer'
 
 export const Home = () => {
     return (
         <>
             <div className='flex flex-col sm:gap-[4rem]'>
-                <Hero />
+                <Hero element={<HeroCard />} />
                 <FlashSales />
                 <Browse />
                 <BestSelling />

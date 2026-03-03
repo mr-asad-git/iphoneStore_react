@@ -9,6 +9,7 @@ import { About } from "./pages/About/About";
 import { Wishlist } from "./pages/Wishlist/Wishlist";
 import { ManageAccount } from "./pages/ManageAccount/ManageAccount";
 import { Product } from "./pages/Product/Product";
+import { Error404 } from "./pages/Error404/Error404";
 // import { Signup } from "./pages/Signup/Signup";
 
 const App = () => {
@@ -26,6 +27,7 @@ const App = () => {
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/wishlist" element={<Wishlist />} />
             <Route path="/account" element={<ManageAccount />} />
+            <Route path="*" element={<Error404 />} />
           </Routes>
         </main>
         <Footer />
