@@ -16,7 +16,9 @@ const products = {
             ],
             description: "PlayStation 5 Controller Skin High quality vinyl with air channel adhesive for easy bubble free install & mess free removal Pressure sensitive.",
             category: "FlashSales",
-            inStock: true
+            inStock: true,
+            viewImage: "/assets/images/card/cardImages/view.svg",
+            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
         },
         {
             id: "2",
@@ -29,7 +31,9 @@ const products = {
             thumbnails: ["/assets/images/card/cardImages/i2.png"],
             description: "Mechanical gaming keyboard with RGB backlight. High quality switches for better gaming experience and durability.",
             category: "FlashSales",
-            inStock: true
+            inStock: true,
+            viewImage: "/assets/images/card/cardImages/view.svg",
+            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
         },
         {
             id: "3",
@@ -42,7 +46,9 @@ const products = {
             thumbnails: ["/assets/images/card/cardImages/i3.png"],
             description: "27-inch IPS LCD Gaming Monitor with 144Hz refresh rate. Perfect for gaming and professional work.",
             category: "FlashSales",
-            inStock: true
+            inStock: true,
+            viewImage: "/assets/images/card/cardImages/view.svg",
+            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
         },
         {
             id: "4",
@@ -55,7 +61,9 @@ const products = {
             thumbnails: ["/assets/images/card/cardImages/i4.png"],
             description: "Ergonomic gaming chair with lumbar support. Premium comfort for long gaming sessions.",
             category: "FlashSales",
-            inStock: true
+            inStock: true,
+            viewImage: "/assets/images/card/cardImages/view.svg",
+            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
         },
     ],
     Browse: [
@@ -78,7 +86,9 @@ const products = {
             thumbnails: ["/assets/images/card/cardImages/b1.png"],
             description: "Premium North Coat for extreme weather protection and style.",
             category: "BestSelling",
-            inStock: true
+            inStock: true,
+            viewImage: "/assets/images/card/cardImages/view.svg",
+            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
         },
         {
             id: "6",
@@ -91,7 +101,9 @@ const products = {
             thumbnails: ["/assets/images/card/cardImages/b2.png"],
             description: "Luxury Gucci duffle bag for travel and style.",
             category: "BestSelling",
-            inStock: true
+            inStock: true,
+            viewImage: "/assets/images/card/cardImages/view.svg",
+            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
         },
         {
             id: "7",
@@ -104,7 +116,9 @@ const products = {
             thumbnails: ["/assets/images/card/cardImages/b3.png"],
             description: "High performance RGB liquid CPU cooler for gaming PCs.",
             category: "BestSelling",
-            inStock: true
+            inStock: true,
+            viewImage: "/assets/images/card/cardImages/view.svg",
+            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
         },
         {
             id: "8",
@@ -117,7 +131,9 @@ const products = {
             thumbnails: ["/assets/images/card/cardImages/b4.png"],
             description: "Compact and stylish bookshelf for your home office or bedroom.",
             category: "BestSelling",
-            inStock: true
+            inStock: true,
+            viewImage: "/assets/images/card/cardImages/view.svg",
+            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
         }
     ],
     ExploreData: [

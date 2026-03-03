@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import products from '../mui/products';
 
 const wishlist = "/assets/images/card/cardImages/wishlist.svg";
 const view = "/assets/images/card/cardImages/view.svg";
@@ -19,12 +20,12 @@ const ProductCard = ({ product }) => {
                         <div className="action-buttons absolute top-[12px] right-[12px] flex flex-col gap-[8px]">
                             <button onClick={(e) => e.preventDefault()}>
                                 <div className="bg-white h-[28px] w-[28px] sm:h-[34px] sm:w-[34px] rounded-full flex justify-center items-center">
-                                    <img src={wishlist} alt="wishlist" />
+                                    <img src={product.wishlistImage} alt="wishlist" />
                                 </div>
                             </button>
                             <button onClick={(e) => e.preventDefault()}>
                                 <div className="bg-white h-[28px] w-[28px] sm:h-[34px] sm:w-[34px] rounded-full flex justify-center items-center">
-                                    <img src={view} alt="view" />
+                                    <img src={product.viewImage} alt="view" />
                                 </div>
                             </button>
                         </div>
