@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import "../App.css";
 import { CartSidebar } from "./CartSidebar";
+import { useWishlist } from "../context/WishlistContext";
+import { useCart } from "../context/CartContext";
+import products from "../mui/products";
 
 //images
 const language = "/assets/images/topnavImg/langauge.png";
@@ -9,9 +12,12 @@ const search = "/assets/images/mainNav/search.svg";
 const cart = "/assets/images/mainNav/cart.svg";
 const user = "/assets/images/mainNav/user.svg";
 const menu = "/assets/images/mainNav/menu.svg";
-const wishlist = "/assets/images/mainNav/favourite.svg";
+
 
 export const Header = () => {
+
+    const { wishlist, setWishlist } = useWishlist();
+    const { Cart, setCart } = useCart();
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isCartOpen, setIsCartOpen] = useState(false);
@@ -58,6 +64,13 @@ export const Header = () => {
         document.addEventListener("click", handleOutsideClick);
         return () => document.removeEventListener("click", handleOutsideClick);
     }, []);
+
+    const navItems = [
+        { name: "Home", path: "/" },
+        { name: "Contact", path: "/contact" },
+        { name: "About", path: "/about" },
+        { name: "Sign Up", path: "/signup" },
+    ];
 
     const userbuttons = ["Manage My Account", "My Order", "My Cancellations", "My Reviews", "Logout"];
 
@@ -153,26 +166,17 @@ export const Header = () => {
                                 className={`absolute right-0 z-50 mt-2 w-52 rounded-md border border-gray-200 bg-white shadow-lg transition-all duration-150 origin-top-right ${isMenuOpen ? "opacity-100 visible scale-100" : "opacity-0 invisible scale-95"}`}
                             >
                                 <ul className="py-1 text-sm text-gray-700">
-                                    <li>
-                                        <Link to="/" className="block px-4 py-2 hover:bg-gray-100">
-                                            Home
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/contact" className="block px-4 py-2 hover:bg-gray-100">
-                                            Contact
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/about" className="block px-4 py-2 hover:bg-gray-100">
-                                            About
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link to="/signup" className="block px-4 py-2 hover:bg-gray-100">
-                                            Sign Up
-                                        </Link>
-                                    </li>
+                                    {navItems.map((item) => (
+                                        <li key={item.path}>
+                                            <NavLink
+                                                to={item.path}
+                                                className={({ isActive }) => `block px-4 py-2 hover:bg-gray-100 ${isActive ? "underline underline-offset-4" : ""}`}
+                                                onClick={() => setIsMenuOpen(false)}
+                                            >
+                                                {item.name}
+                                            </NavLink>
+                                        </li>
+                                    ))}
                                 </ul>
                             </div>
                         </div>
@@ -180,26 +184,16 @@ export const Header = () => {
 
                     <div className="hidden sm:flex sm:items-center sm:gap-10">
                         <ul className="flex items-center gap-10">
-                            <li>
-                                <Link to="/" className="underline-offset-8 font-[Poppins] font-[500]">
-                                    Home
-                                </Link>
-                            </li>
-                            <li>
-                                <Link to="/contact" className="underline-offset-8 font-[Poppins] font-[500]">
-                                    Contact
-                                </Link>
-                            </li>
-                            <li>
-                                <Link to="/about" className="underline-offset-8 font-[Poppins] font-[500]">
-                                    About
-                                </Link>
-                            </li>
-                            <li>
-                                <Link to="/signup" className=" underline-offset-8 font-[Poppins] font-[500]">
-                                    Sign Up
-                                </Link>
-                            </li>
+                            {navItems.map((item) => (
+                                <li key={item.path}>
+                                    <NavLink
+                                        to={item.path}
+                                        className={({ isActive }) => `underline-offset-8 font-[Poppins] font-[500] ${isActive ? "underline" : ""}`}
+                                    >
+                                        {item.name}
+                                    </NavLink>
+                                </li>
+                            ))}
                         </ul>
                         <div className="rounded bg-[var(--color-light-gray)] p-2">
                             <div className="flex items-center gap-3">
@@ -212,18 +206,25 @@ export const Header = () => {
                             </div>
                         </div>
                         <div className="flex items-center gap-5">
-                            <button className="hidden sm:block">
+                            <button className="hidden sm:block relative">
+                                {wishlist.length > 0 && (
+                                    <div className="notification-badge absolute top-[-5px] right-[-5px] w-[15px] h-[15px] rounded-full p-1 bg-[var(--card-color)] text-[12px] text-white flex justify-center items-center">
+                                        {wishlist.length}
+                                    </div>
+                                )}
                                 <Link to="wishlist">
-                                    <img className="h-5 w-5" src={wishlist} alt="Wishlist" />
+                                    <img className="h-5 w-5" src={products.wishlistImage} alt="Wishlist" />
                                 </Link>
                             </button>
                             <button
                                 onClick={() => setIsCartOpen(true)}
                                 className="relative hover:cursor-pointer cart-toggle"
                             >
-                                <div className="notification-badge absolute top-[-5px] right-[-5px] w-[15px] h-[15px] rounded-full p-1 bg-[var(--card-color)] text-[12px] text-white flex justify-center items-center">
-                                    2
-                                </div>
+                                {Cart.length > 0 && (
+                                    <div className="notification-badge absolute top-[-5px] right-[-5px] w-[15px] h-[15px] rounded-full p-1 bg-[var(--card-color)] text-[12px] text-white flex justify-center items-center">
+                                        {Cart.length}
+                                    </div>
+                                )}
                                 <img className="h-6 w-6" src={cart} alt="Cart" />
                             </button>
                             <div className="relative inline-block text-left z-10">

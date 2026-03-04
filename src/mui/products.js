@@ -1,4 +1,8 @@
 const products = {
+
+    wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+    selectedWishlistImage: "/assets/images/card/cardImages/filled-heart.svg",
+    viewImage: "/assets/images/card/cardImages/view.svg",
     FlashSales: [
         {
             id: "1",
@@ -17,8 +21,7 @@ const products = {
             description: "PlayStation 5 Controller Skin High quality vinyl with air channel adhesive for easy bubble free install & mess free removal Pressure sensitive.",
             category: "FlashSales",
             inStock: true,
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
         },
         {
             id: "2",
@@ -32,8 +35,7 @@ const products = {
             description: "Mechanical gaming keyboard with RGB backlight. High quality switches for better gaming experience and durability.",
             category: "FlashSales",
             inStock: true,
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
         },
         {
             id: "3",
@@ -47,8 +49,7 @@ const products = {
             description: "27-inch IPS LCD Gaming Monitor with 144Hz refresh rate. Perfect for gaming and professional work.",
             category: "FlashSales",
             inStock: true,
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
         },
         {
             id: "4",
@@ -62,8 +63,7 @@ const products = {
             description: "Ergonomic gaming chair with lumbar support. Premium comfort for long gaming sessions.",
             category: "FlashSales",
             inStock: true,
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
         },
     ],
     Browse: [
@@ -87,8 +87,7 @@ const products = {
             description: "Premium North Coat for extreme weather protection and style.",
             category: "BestSelling",
             inStock: true,
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
         },
         {
             id: "6",
@@ -102,8 +101,7 @@ const products = {
             description: "Luxury Gucci duffle bag for travel and style.",
             category: "BestSelling",
             inStock: true,
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
         },
         {
             id: "7",
@@ -117,8 +115,7 @@ const products = {
             description: "High performance RGB liquid CPU cooler for gaming PCs.",
             category: "BestSelling",
             inStock: true,
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
         },
         {
             id: "8",
@@ -132,15 +129,13 @@ const products = {
             description: "Compact and stylish bookshelf for your home office or bedroom.",
             category: "BestSelling",
             inStock: true,
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
         }
     ],
     ExploreData: [
         {
             id: "9",
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
             image: "/assets/images/card/cardImages/e1.svg",
             title: "Quilted Satin Jacket",
             price: "$100",
@@ -151,8 +146,7 @@ const products = {
         },
         {
             id: "10",
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
             image: "/assets/images/card/cardImages/e2.svg",
             title: "Jr. Zoom Soccer Cleats",
             price: "$100",
@@ -163,8 +157,7 @@ const products = {
         },
         {
             id: "11",
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
             image: "/assets/images/card/cardImages/e3.svg",
             title: "CANON EOS DSLR Camera",
             price: "$100",
@@ -175,8 +168,7 @@ const products = {
         },
         {
             id: "12",
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
             image: "/assets/images/card/cardImages/e4.svg",
             title: "Breed Dry Dog Food",
             price: "$100",
@@ -187,8 +179,7 @@ const products = {
         },
         {
             id: "13",
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
             image: "/assets/images/card/cardImages/e5.svg",
             title: "Kids Electric Car",
             price: "$100",
@@ -199,8 +190,7 @@ const products = {
         },
         {
             id: "14",
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
             image: "/assets/images/card/cardImages/e6.svg",
             title: "GP11 Shooter USB Gamepad",
             price: "$100",
@@ -211,8 +201,7 @@ const products = {
         },
         {
             id: "15",
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
             image: "/assets/images/card/cardImages/e7.svg",
             title: "ASUS FHD Gaming Laptop",
             price: "$100",
@@ -223,8 +212,7 @@ const products = {
         },
         {
             id: "16",
-            viewImage: "/assets/images/card/cardImages/view.svg",
-            wishlistImage: "/assets/images/card/cardImages/wishlist.svg",
+            shippingCost: "10%",
             image: "/assets/images/card/cardImages/e8.svg",
             title: "Curology Product Set ",
             price: "$100",

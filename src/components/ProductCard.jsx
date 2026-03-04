@@ -1,12 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import products from '../mui/products';
-
+import { useWishlist } from "../context/WishlistContext";
+import { useCart } from "../context/CartContext";
 const wishlist = "/assets/images/card/cardImages/wishlist.svg";
 const view = "/assets/images/card/cardImages/view.svg";
 const star = "/assets/images/card/cardImages/star.svg";
 
 const ProductCard = ({ product }) => {
+    const { wishlist, setWishlist, addToWishlist, removeFromWishlist } = useWishlist();
+    const { Cart, setCart, addToCart, removeFromCart } = useCart();
+
+    // Check if the current product ID exists within the wishlist array of objects
+    const isWishlisted = wishlist.some(item => item.id === product.id);
+    const isCarted = Cart.some(item => item.id === product.id);
+
     return (
         <div className="product-card p-3 cursor-pointer transition-all duration-300 hover:shadow-2xl group">
             <Link to={`/product/${product.id}`}>
@@ -17,15 +25,15 @@ const ProductCard = ({ product }) => {
                                 <span className="font-[400] text-[12px] font-[Poppins]">-40%</span>
                             </div>
                         )}
-                        <div className="action-buttons absolute top-[12px] right-[12px] flex flex-col gap-[8px]">
-                            <button onClick={(e) => e.preventDefault()}>
-                                <div className="bg-white h-[28px] w-[28px] sm:h-[34px] sm:w-[34px] rounded-full flex justify-center items-center">
-                                    <img src={product.wishlistImage} alt="wishlist" />
+                        <div className="action-buttons absolute top-[12px] right-[12px] flex flex-col gap-[8px] ">
+                            <button onClick={(e) => { e.preventDefault(); isWishlisted ? removeFromWishlist(product) : addToWishlist(product); }}>
+                                <div className="bg-white h-[28px] w-[28px] sm:h-[34px] sm:w-[34px] rounded-full flex justify-center items-center cursor-pointer">
+                                    <img src={isWishlisted ? products.selectedWishlistImage : products.wishlistImage} alt="wishlist" />
                                 </div>
                             </button>
                             <button onClick={(e) => e.preventDefault()}>
-                                <div className="bg-white h-[28px] w-[28px] sm:h-[34px] sm:w-[34px] rounded-full flex justify-center items-center">
-                                    <img src={product.viewImage} alt="view" />
+                                <div className="bg-white h-[28px] w-[28px] sm:h-[34px] sm:w-[34px] rounded-full flex justify-center items-center cursor-pointer">
+                                    <img src={products.viewImage} alt="view" />
                                 </div>
                             </button>
                         </div>
@@ -35,9 +43,9 @@ const ProductCard = ({ product }) => {
                         <img src={product.image} alt={product.title} className="max-h-full object-contain" />
                     </div>
 
-                    <div className="hidden lg:flex absolute bottom-[-100%] left-0 w-full bg-black text-white sm:justify-center py-2 transition-all duration-300 group-hover:bottom-0">
+                    <div onClick={(e) => { e.preventDefault(); isCarted ? removeFromCart(product) : addToCart(product); }} className="hidden lg:flex absolute bottom-[-100%] left-0 w-full bg-black text-white sm:justify-center py-2 transition-all duration-300 group-hover:bottom-0 ">
                         <p className="font-[Poppins] text-[14px] sm:text-[16px]">
-                            Add To Cart
+                            {isCarted ? "Remove From Cart" : "Add To Cart"}
                         </p>
                     </div>
                 </div>
@@ -67,6 +75,7 @@ const ProductCard = ({ product }) => {
                         </div>
                     </div>
                 </div>
+                <div onClick={(e) => { e.preventDefault(); isCarted ? removeFromCart(product) : addToCart(product); }} className="block sm:hidden font-[Poppins] text-[14px] sm:text-[16px] text-center mt-5 px-10 py-5 rounded-md bg-black text-white">{isCarted ? "Remove From Cart" : "Add To Cart"}</div>
             </Link>
         </div>
     );

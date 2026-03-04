@@ -1,6 +1,11 @@
 import React from 'react'
+import { useCart } from "../../context/CartContext";
+
 
 export const Checkout = () => {
+    const { Cart, setCart, addToCart, removeFromCart, price } = useCart();
+
+
     return (
         <div className="all-data flex flex-col gap-[3rem] pt-[1rem] sm:pb-[10rem] sm:py-[5rem]">
             <div className="bread-hold flex justify-center items-center max-w-[80%] sm:max-w-[50%]">
@@ -69,22 +74,35 @@ export const Checkout = () => {
                     <div className="product-details pb-[3rem] sm:pb-[0] shadow-lg sm:shadow-none px-[20px] w-full">
                         <div className="products-display flex flex-col gap-[30px]">
                             <div className="product-added flex flex-col py-8 px-[20px] sm:py-8 sm:px-10 gap-10 font-[Poppins] text-[16px] font-[500]">
-                                <div className="flex items-center gap-4">
-                                    <img className="w-[48px] h-[42px] object-contain" src="/assets/images/card/cardImages/b1.png" alt="Product" />
-                                    <p className="flex-1">LCD Monitor</p>
-                                    <p className="text-[16px] font-[500]">$650</p>
-                                </div>
-                                <div className="flex items-center gap-4">
-                                    <img className="w-[48px] h-[42px] object-contain" src="/assets/images/card/cardImages/b2.png" alt="Product" />
-                                    <p className="flex-1 font-medium">H1 Gamepad</p>
-                                    <p className="font-medium">$1100</p>
-                                </div>
+                                {Cart.length > 0 ? Cart.map((item) => (
+                                    <div className="flex items-center gap-4">
+                                        <img className="w-[48px] h-[42px] object-contain" src={item.image} alt="Product" />
+                                        <p className="flex-1">{item.title} (x{item.cartQuantity})</p>
+                                        <p className="text-[16px] font-[500]">{item.price}</p>
+                                    </div>
+                                )) : (<div>No items in the cart</div>)}
                             </div>
 
-                            <div className="product-bill flex flex-col px-10 gap-4 font-[Poppins] font-[400]">
+                            {Cart.length > 0 && (
+                                <div className="product-bill flex flex-col px-10 gap-4 font-[Poppins] font-[400]">
+                                    <div className="flex justify-between border-b-2 border-gray-600 h-10">
+                                        <p>SubTotal:</p>
+                                        <p>${price()}</p>
+                                    </div>
+                                    <div className="flex justify-between border-b-2 border-gray-600 h-10">
+                                        <p>Shipping:</p>
+                                        <p>Free</p>
+                                    </div>
+                                    <div className="flex justify-between border-b-2 border-gray-600 h-10">
+                                        <p>Total:</p>
+                                        <p>${price()}</p>
+                                    </div>
+                                </div>
+                            )}
+                            {Cart.length === 0 && (<div className="product-bill flex flex-col px-10 gap-4 font-[Poppins] font-[400]">
                                 <div className="flex justify-between border-b-2 border-gray-600 h-10">
                                     <p>SubTotal:</p>
-                                    <p>$1200</p>
+                                    <p>${price.price > 0 ? price.price : 0}</p>
                                 </div>
                                 <div className="flex justify-between border-b-2 border-gray-600 h-10">
                                     <p>Shipping:</p>
@@ -92,9 +110,9 @@ export const Checkout = () => {
                                 </div>
                                 <div className="flex justify-between border-b-2 border-gray-600 h-10">
                                     <p>Total:</p>
-                                    <p>$1750</p>
+                                    <p>${price.price > 0 ? price.price : 0}</p>
                                 </div>
-                            </div>
+                            </div>)}
 
                             <div className="product-bill flex flex-col px-10 gap-6 font-[Poppins]">
                                 <label className="flex justify-between items-center cursor-pointer gap-4">
