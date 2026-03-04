@@ -1,4 +1,4 @@
-import React from 'react'
+
 import Hero from './Sections/Hero'
 import { FlashSales } from './Sections/FlashSales'
 import { Browse } from './Sections/Browse'
@@ -8,7 +8,6 @@ import { Explore } from './Sections/Explore'
 import { Arrival } from './Sections/Arrival'
 import { Services } from './Sections/Services'
 import HeroCard from '../../components/HeroCard'
-import { Footer } from '../../components/Footer'
 
 const Home = () => {
     return (

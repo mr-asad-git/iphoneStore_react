@@ -1,8 +1,8 @@
 import React from 'react'
 import { useCart } from "../../context/CartContext";
+import editData from "/assets/images/card/cardImages/edit.png"
 
-
-export const Checkout = () => {
+export const Checkout = ({ setIsCartOpen }) => {
     const { Cart, setCart, addToCart, removeFromCart, price } = useCart();
 
 
@@ -36,7 +36,7 @@ export const Checkout = () => {
                                     <label className="font-[Poppins] font-[500] text-[16px] text-gray-400">Company Name</label>
                                     <input type="text" className="font-[Poppins] font-[500] w-[350px] sm:w-[470px] h-[50px] bg-gray-100 rounded-[4px] outline-none indent-3" />
                                 </div>
-                                <div className="form-group flex flex-col gap-1">
+                                <div className="form-group flex flex-col gap-1">``
                                     <label className="font-[Poppins] font-[500] text-[16px] text-gray-400">Street Address <span className="text-red-500">*</span></label>
                                     <input type="text" className="font-[Poppins] font-[500] w-[350px] sm:w-[470px] h-[50px] bg-gray-100 rounded-[4px] outline-none indent-3" />
                                 </div>
@@ -72,15 +72,18 @@ export const Checkout = () => {
                     </div>
 
                     <div className="product-details pb-[3rem] sm:pb-[0] shadow-lg sm:shadow-none px-[20px] w-full">
-                        <div className="products-display flex flex-col gap-[30px]">
+                        <div className="products-display relative flex flex-col gap-[30px]">
                             <div className="product-added flex flex-col py-8 px-[20px] sm:py-8 sm:px-10 gap-10 font-[Poppins] text-[16px] font-[500]">
                                 {Cart.length > 0 ? Cart.map((item) => (
-                                    <div className="flex items-center gap-4">
+                                    <div key={item.id} className="flex items-center gap-4">
                                         <img className="w-[48px] h-[42px] object-contain" src={item.image} alt="Product" />
                                         <p className="flex-1">{item.title} (x{item.cartQuantity})</p>
                                         <p className="text-[16px] font-[500]">{item.price}</p>
                                     </div>
                                 )) : (<div>No items in the cart</div>)}
+                            </div>
+                            <div onClick={() => setIsCartOpen(true)} className="edit cart-toggle absolute right-0 top-0">
+                                <img className='h-[25px] w-[25px] object-contain' src={editData} alt="Edit Cart" />
                             </div>
 
                             {Cart.length > 0 && (

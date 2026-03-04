@@ -75,7 +75,7 @@ const ProductCard = ({ product }) => {
                         </div>
                     </div>
                 </div>
-                <div onClick={(e) => { e.preventDefault(); isCarted ? removeFromCart(product) : addToCart(product); }} className="block sm:hidden font-[Poppins] text-[14px] sm:text-[16px] text-center mt-5 px-10 py-5 rounded-md bg-black text-white">{isCarted ? "Remove From Cart" : "Add To Cart"}</div>
+                <div onClick={(e) => { e.preventDefault(); isCarted ? removeFromCart(product) : addToCart(product); }} className="block sm:hidden font-[Poppins] text-[14px] sm:text-[16px] text-center mt-5 px-5 py-2 rounded-md bg-black hover:bg-gray-800 text-white">{isCarted ? "Remove From Cart" : "Add To Cart"}</div>
             </Link>
         </div>
     );

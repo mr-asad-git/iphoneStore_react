@@ -10,7 +10,7 @@ export const Wishlist = () => {
     return (
         <div>
             <section className="best-selling-section flex justify-center items-center">
-                <div className="best-wrap w-[90%] sm:w-[75%] flex flex-col gap-[24px]">
+                <div className="best-wrap w-[90%] pt-[2rem] sm:w-[75%] flex flex-col gap-[24px]">
 
                     <div className="best-text flex flex-col flex-wrap gap-[20px]">
                         <div className="text flex justify-between items-center gap-[16px]">

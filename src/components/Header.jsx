@@ -14,13 +14,12 @@ const user = "/assets/images/mainNav/user.svg";
 const menu = "/assets/images/mainNav/menu.svg";
 
 
-export const Header = () => {
+export const Header = ({ isCartOpen, setIsCartOpen }) => {
 
     const { wishlist, setWishlist } = useWishlist();
     const { Cart, setCart } = useCart();
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [isCartOpen, setIsCartOpen] = useState(false);
 
     const profileBtnRef = useRef(null);
     const menuBtnRef = useRef(null);
@@ -69,6 +68,7 @@ export const Header = () => {
         { name: "Home", path: "/" },
         { name: "Contact", path: "/contact" },
         { name: "About", path: "/about" },
+        { name: "Wishlist", path: "/wishlist" },
         { name: "Sign Up", path: "/signup" },
     ];
 
@@ -117,9 +117,11 @@ export const Header = () => {
                             onClick={() => setIsCartOpen(true)}
                             className="relative cart-toggle"
                         >
-                            <div className="notification-badge absolute top-[-5px] right-[-5px] w-[15px] h-[15px] rounded-full p-1 bg-[var(--card-color)] text-[12px] text-white flex justify-center items-center">
-                                2
-                            </div>
+                            {Cart.length > 0 && (
+                                <div className="notification-badge absolute top-[-5px] right-[-5px] w-[15px] h-[15px] rounded-full p-1 bg-[var(--card-color)] text-[12px] text-white flex justify-center items-center">
+                                    {Cart.length}
+                                </div>
+                            )}
                             <img className="h-6 w-6" src={cart} alt="Cart" />
                         </button>
 
@@ -166,7 +168,20 @@ export const Header = () => {
                                 className={`absolute right-0 z-50 mt-2 w-52 rounded-md border border-gray-200 bg-white shadow-lg transition-all duration-150 origin-top-right ${isMenuOpen ? "opacity-100 visible scale-100" : "opacity-0 invisible scale-95"}`}
                             >
                                 <ul className="py-1 text-sm text-gray-700">
-                                    {navItems.map((item) => (
+                                    {navItems.map((item) => item.name === "Wishlist" ? (
+                                        <li key={item.path}>
+                                            <NavLink
+                                                to={item.path}
+                                                className={({ isActive }) => `block px-4 py-2 hover:bg-gray-100 ${isActive ? "underline underline-offset-4" : ""}`}
+                                                onClick={() => setIsMenuOpen(false)}>
+                                                <div className="flex justify-start items-center">
+                                                    <p>{item.name}</p>
+                                                    &nbsp; &nbsp;
+                                                    <span className="rounded-div bg-[var(--card-color)] text-white text-[10px] px-[6px] py-[2px] rounded-full">{wishlist.length}</span>
+                                                </div>
+                                            </NavLink>
+                                        </li>
+                                    ) : (
                                         <li key={item.path}>
                                             <NavLink
                                                 to={item.path}
